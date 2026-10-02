@@ -57,6 +57,10 @@ docker container stop api && docker container rm api
 docker logs api
 ```
 
+### Data
+```bash
+docker build --build-arg CS ConnectionStrings__Default --pull --rm -f "dockerfile.data" -t metlinskyi/com:data "." 
+```
 
 ### Server
 

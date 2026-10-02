@@ -1,7 +1,7 @@
 FROM    alpine
 
 LABEL   maintainer="Roman Metlinskyi" \
-        email="gmail@metlinskyi.com" \
+        email="send_your_offers_here@metlinskyi.com" \
         version="1.0"
 
         # Create command script

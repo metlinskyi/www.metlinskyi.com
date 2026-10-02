@@ -1,5 +1,9 @@
 # Build stage
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+FROM    mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+
+LABEL   maintainer="Roman Metlinskyi" \
+        email="send_your_offers_here@metlinskyi.com" \
+        version="1.0"
 
 # Install native AOT compilation prerequisites
 RUN apk add --no-cache \

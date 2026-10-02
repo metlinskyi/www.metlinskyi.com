@@ -1,0 +1,28 @@
+# Build stage
+FROM    mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+
+LABEL   maintainer="Roman Metlinskyi" \
+        email="send_your_offers_here@metlinskyi.com" \
+        version="1.0"
+
+RUN     apk add --no-cache \
+        clang \
+        build-base \
+        zlib-dev 
+
+WORKDIR /src
+
+
+COPY    data/Data/Data.csproj .
+RUN     dotnet restore
+
+COPY    data/Data .
+
+ENV     ConnectionStrings__Default = $CS
+
+RUN     dotnet ef migrations bundle -f -v \
+        -p Data.csproj \
+        -c Self.Data.Access.DataContext \
+        -o migrations
+
+ENTRYPOINT ["./migrations"]
