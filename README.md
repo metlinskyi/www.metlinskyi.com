@@ -59,7 +59,7 @@ docker logs api
 
 ### Data
 ```bash
-docker build --build-arg CS ConnectionStrings__Default --pull --rm -f "dockerfile.data" -t metlinskyi/com:data "." 
+docker build --build-arg CS=$ConnectionStrings__Default --pull --rm -f "dockerfile.data" -t metlinskyi/com:data "." 
 ```
 
 ### Server
@@ -95,6 +95,7 @@ docker run -d --restart always \
         -p 80:80 \
         -p 443:443 \
         -p 8080:8080 \
+        -p 8443:8443 \
         -v www:/var/www:ro \
         -v letsencrypt:/etc/letsencrypt/live/metlinskyi.com:rw \
         metlinskyi/com:server

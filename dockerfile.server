@@ -28,6 +28,6 @@ COPY    server/$environment             /entrypoint
 RUN     chmod +x                        /entrypoint
 
         # Expose ports
-EXPOSE  80 443 8080
+EXPOSE  80 8080 443 
         
 ENTRYPOINT [ "/entrypoint" ]
