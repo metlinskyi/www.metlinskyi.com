@@ -17,6 +17,7 @@ Docker initialization
 docker network create -d bridge metlinskyi
 docker volume create letsencrypt
 docker volume create www
+docker volume create ssl
 ```
 
 ### API (REST/gRPC)
@@ -83,21 +84,22 @@ docker run -d \
 
 #### Production environment
 ```bash
-docker build --pull --rm -f "dockerfile.server" -t metlinskyi/com:server "." 
+docker build --pull --rm -f "dockerfile.server" -t metlinskyi/com:server "." \
+       --build-arg certificate=zero 
 docker push metlinskyi/com:server
 ```
 ```bash
 docker pull metlinskyi/com:server
 docker run -d --restart always \
         --name server \
-        --network=frontend \
+        --network frontend \
         -h server \
         -p 80:80 \
         -p 443:443 \
         -p 8080:8080 \
         -p 8443:8443 \
         -v www:/var/www:ro \
-        -v letsencrypt:/etc/letsencrypt/live/metlinskyi.com:rw \
+        -v ssl:/etc/letsencrypt/live/metlinskyi.com:rw \
         metlinskyi/com:server
 ```
 
